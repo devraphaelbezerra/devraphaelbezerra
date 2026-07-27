@@ -1,4 +1,4 @@
-<h1 align="center">👋 Olá, eu sou Raphael Bezerra</h1>
+<h1 align="center">👋 Olá, sou Raphael Bezerra</h1>
 
 <p align="center">
   🚀 Desenvolvedor focado em soluções corporativas com experiência em TOTVS Fluig, JavaScript, Integrações e Automação de Processos.
