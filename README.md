@@ -1,85 +1,71 @@
 <h1 align="center">👋 Olá, sou Raphael Bezerra</h1>
 
 <p align="center">
-  Operação de sistemas críticos de varejo com forte base em <strong>Oracle</strong>, integração aplicação ↔ banco e automação (Fluig / ERP).<br/>
-  Foco em <strong>disponibilidade</strong>, <strong>confiabilidade</strong> e aderência ao negócio.
+  Trabalho com sistemas de varejo (ERP, PDV, Fluig) e com o que costuma quebrar no meio do caminho:<br/>
+  <strong>Oracle</strong>, servidor de aplicação e integração entre loja e retaguarda.
 </p>
 
 ---
 
 ## 💻 Sobre mim
 
-- 🎓 Formado em Análise e Desenvolvimento de Sistemas (Unama/PA) com pós-graduação em Engenharia de Software (Estácio de Sá/PA).
-- 🧩 Atuei na ponte entre aplicação, suporte de fabricante e DBA externo: evidência, hipótese, validação em produção.
-- 🛠️ Tecnologias: Oracle | SQL | MySQL | PostgreSQL | JavaScript | React | Node.js | Python | HTML5 | CSS3
-- ☁️ Experiência com **TOTVS Fluig**, ERP varejo (RMS / PDV / Manager) e rotinas que tocam o banco em tempo real
-- 📈 Em aprofundamento no eixo DBA (desempenho, backup/DR, operação de instâncias) e plataformas de middleware modernas
-- 💡 Gosto de documentar o que aprendo e transformar incidente em runbook
+- 🎓 ADS (Unama/PA) e pós em Engenharia de Software (Estácio/PA)
+- Passei anos no dia a dia de supermercado/atacado: chamado com fabricante, plantão com DBA e deploy em horário de loja
+- Stack que uso de verdade: Oracle, SQL, MySQL, PostgreSQL, JavaScript, React, Node, Python
+- Fluig + RMS/PDV/Manager — muita coisa que escrevi bate direto no banco
+- Estou reforçando o lado DBA (performance, backup, instância) e olhando OpenShift, OCI e mensageria com mais calma
+- Belém/PA
 
 ---
 
-## 🗄️ Administração de bancos de dados
+## 🗄️ Banco de dados
 
-Atuação prática em ambiente **Oracle** de varejo (movimento, carga, fiscal), com acompanhamento de **SQL Server** / **MySQL** em integrações e labs.
+Oracle em produção de varejo (movimento, carga, fiscal). SQL Server e MySQL aparecem mais em integração e estudo.
 
-| Frente | O que faço / fiz |
-|--------|------------------|
-| **Oracle (produção)** | Leitura de `ORA-*`, locks/deadlocks, sessão, índices, rebuild, particionamento, Data Pump, modo de conexão (SHARED × DEDICATED), alinhamento com DBA parceiro |
-| **Desempenho** | Investigar lentidão de carga/consulta, correlacionar app × banco, validar índice e jobs que impactam concorrência |
-| **Integridade** | Ajustes SQL em massa com critério (ex.: datasets de auditoria/correção), consistência entre filiais e agendas |
-| **SQL Server / MySQL** | Uso em aplicações e integrações; aprofundamento contínuo em administração, backup e HA |
+No Oracle já peguei de rotina:
+- erro `ORA-*`, lock, deadlock, sessão estourada
+- índice, rebuild, particionamento, Data Pump
+- troca de conexão SHARED → DEDICATED quando serviço competia entre si
+- sentenças lentas de carga/consulta e job batendo na mesma tabela
 
-**Como trabalho:** coletar evidência (log, AWR, sentença) → isolar causa (app × banco × job) → aplicar mudança controlada → confirmar estabilização.
-
----
-
-## 🥇 Cases em produção (Oracle) — evidências de operação
-
-Cases reais em help desk com fabricante + DBA Online, **sem vínculo de data**. Problema → ação → resultado.
-
-### Deadlock / concorrência (`ORA-00060`)
-- **Problema:** conflito ao aguardar recurso em insert de movimento; impacto em servidores de aplicação.
-- **Ação:** acompanhamento com suporte e DBA; rebuild de tabelas de movimento; mudança de conexão **SHARED → DEDICATED** (reduzir concorrência entre serviços); ajuste de tempos de jobs de processamento.
-- **Resultado:** estabilização do fluxo de movimento e encerramento do incidente.
-
-### Locks em produção + AWR
-- **Problema:** locks recorrentes; profile de sessões no limite; disputa significativa em índice; queda de serviços.
-- **Ação:** análise com plantão DBA (AWR / waits); identificação de JOB de rebuild gerando lock TM; recriação do JOB com cláusula **ONLINE**; recriação de índices sinalizados.
-- **Resultado:** redução dos eventos de lock e retomada estável da rotina de movimento/notas.
-
-### Índices sob demanda (DBA → fabricante)
-- **Problema:** locks após instabilidade (ex.: falha elétrica) com empilhamento de sessões.
-- **Ação:** encaminhar sugestões de índices do DBA ao fabricante; validar scripts de verificação de banco; alinhar inclusão com desenvolvimento.
-- **Resultado:** trilha formal de hardening de índices e menos reincidência de contenção.
-
-### Lock em UPDATE/INSERT crítico
-- **Problema:** sentença de controle fiscal travando o banco.
-- **Ação:** evidência da sentença + criação de índice apontado pelo DBA.
-- **Resultado:** UPDATE deixou de causar lock.
-
-### Particionamento / Data Pump
-- **Problema:** necessidade de particionar tabelas e viabilizar export/migração.
-- **Ação:** alinhar homologação do ERP com particionamento Oracle e parceiro DBA.
-- **Resultado:** caminho técnico definido para migração sem quebrar a aplicação (mesmos nomes lógicos de tabela).
-
-### Outros `ORA-*` tratados na operação
-`ORA-12516` / `ORA-12520` (listener/sessões) · `ORA-00001` (PK) · `ORA-01438` / `ORA-12899` (precisão/tamanho) · `ORA-00904` (objeto inválido) · cursor/sessão em consultas de mercadoria · plano de backup de carga · otimização de geração de cargas PDV.
+Jeito de trabalhar: log + AWR/sentença → ver se é app, banco ou job → mudar com cuidado → olhar se parou de repetir.
 
 ---
 
-## 🧩 Aplicação, middleware e integração
+## 🥇 Alguns casos reais (Oracle)
 
-Espelho do que a operação corporativa exige: **não só o banco**, mas o caminho até ele.
+Atuei com suporte do fabricante (Zanthus) e DBA Online. Sem data de propósito.
 
-| Área | Experiência |
-|------|-------------|
-| **Servidores de aplicação** | Ambientes Manager / Mirage / Apache em varejo: logs, serviços agendados, timeout, release em PROD, correlação app ↔ Oracle |
-| **Implantação em produção** | Promoção de versão (Manager, módulo PDV, ZUP), janela, validação pós-deploy, rollback operacional com fabricante |
-| **Integração & mensageria (visão prática)** | Filas e jobs de movimento/NF-e, reprocessamento, sincronismo PDV ↔ retaguarda; base conceitual para **IBM MQ** / **Kafka** |
-| **Plataformas de processo** | **TOTVS Fluig** (datasets, workflows, widgets) integrados a ERP/SQL |
-| **OpenShift / OCI / GitOps** | Em estudo estruturado (containers, OCI, GitLab, Jenkins, Argo CD) — honestidade: não invento produção onde ainda não opereí |
+**Deadlock `ORA-00060` no movimento**  
+Insert travando servidor. Rebuild nas tabelas de movimento, SHARED → DEDICATED e ajuste nos tempos do Mirage. Depois disso o erro sumiu.
 
-**Diferencial:** leio o erro na aplicação **e** no banco. Isso acelera o diagnóstico quando middleware, job e Oracle competem pelo mesmo recurso.
+**Lock em produção**  
+Sessão no limite, AWR com wait alto de lock, job de rebuild gerando lock TM. Recriamos o job com `ONLINE` e índices que o DBA apontou. Banco parou de derrubar o serviço.
+
+**Índice pedido pelo DBA**  
+Depois de uma queda (falha elétrica / sessão empilhada), montei o chamado com as sugestões de índice e validei o `verifica banco` com o fabricante.
+
+**UPDATE/INSERT de NF travando**  
+Mandei a sentença; DBA criou índice em `TAB_CONTROLE_NFE`. Lock acabou.
+
+**Particionamento / Data Pump**  
+Alinhei com fabricante e DBA se o ERP aguentava tabela particionada na migração (aplicação continua no mesmo nome de tabela).
+
+Também já abri e fechei: `ORA-12516`, `ORA-12520`, `ORA-00001`, `ORA-01438`, `ORA-12899`, `ORA-00904`, cursor em `tab_mercadoria`, backup de carga REST e carga PDV lenta.
+
+---
+
+## 🧩 Aplicação e middleware
+
+Não fico só no SQL. No varejo o problema quase sempre começa no Manager/Mirage/Apache e termina no Oracle.
+
+- **Servidor de aplicação:** log, serviço agendado, timeout, release, ver se o erro é PHP/serviço ou banco
+- **Produção:** subir Manager, módulo PDV, ZUP; testar depois; falar com o fabricante se precisar voltar
+- **Integração:** job de movimento/NF-e, reprocessar, PDV ↔ retaguarda (base boa pra depois entrar em MQ/Kafka de verdade)
+- **Fluig:** dataset, workflow, widget falando com ERP/SQL
+- **OpenShift, OCI, GitLab, Jenkins, Argo CD:** estudando — ainda não opero isso em produção
+
+Se o middleware e o Oracle brigam pelo mesmo recurso, costumo olhar os dois lados.
 
 ---
 
@@ -99,27 +85,23 @@ Espelho do que a operação corporativa exige: **não só o banco**, mas o camin
 
 ---
 
-## 📌 Projetos em destaque
+## 📌 Projetos
 
-| Projeto | Descrição | Tecnologias |
-|--------|------------|-------------|
-| [AJUSTE VATCAIXA](https://github.com/devraphaelbezerra/ajuste-VATCAIXA) | Auditoria e correção automatizada (SQL) garantindo consistência no banco RMS. | Fluig Dataset, JavaScript, SQL, TOTVS RMS |
-| [ERP-versioning-test-suite](https://github.com/devraphaelbezerra/ERP-versioning-test-suite-PDV-x-Web-Manager-x-NFC-e) | Roteiro de testes pós-exportação *codfon*: estabilidade PDV × Manager × NF-e. | PDV Zanthus, Web Manager, NF-e/NFC-e, QA |
-| [DESOSSA.md](https://github.com/devraphaelbezerra/DESOSSA.md) | Emissão de NF de transferência entre agendas RMS via API, consistência no banco. | Fluig Dataset, API REST, JavaScript, RMS |
-| [MONTAGEM_DE_MOVEIS](https://github.com/devraphaelbezerra/MONTAGEM_DE_MOVEIS) | Workflow de montagem de móveis no Fluig (agendamento → conclusão). | TOTVS Fluig, JavaScript, BPM |
-| [USO E CONSUMO](https://github.com/devraphaelbezerra/Uso-e-Consumo) | Solicitação digital entre setores com fluxo, fiscal e aprovação. | Fluig ECM, BPMN, JavaScript |
-| [BLITZ DE VALIDADE](https://github.com/devraphaelbezerra/Blitz-de-Validade) | Fiscalização de validade via mobile + alertas aos compradores. | Fluig ECM, Dataset, API REST |
-| [AUDITORIA RECEBIMENTO CARGAS P.A.R](https://github.com/devraphaelbezerra/Auditoria-Recebimento-Cargas-P.A.R) | Monitoramento PAR no depósito (WMS) com alertas. | Fluig Widget, RMS, SQL |
-| [DATASET DOBRA AUTOMÁTICA](https://github.com/devraphaelbezerra/ds_dobra_automatica_onSync) | Contorno de falha na dobra automática RMS via API. | Fluig Dataset, API REST, RMS |
-| [Trocas entre lojas](https://github.com/devraphaelbezerra/Troca-s-de-Outra-s-Loja-s-) | Trocas em filial diferente da origem: estoque × agenda fiscal. | TOTVS RMS, Fluig, Integração |
+| Projeto | Descrição | Stack |
+|--------|------------|-------|
+| [ajuste-VATCAIXA](https://github.com/devraphaelbezerra/ajuste-VATCAIXA) | Dataset que audita e corrige VATCAIXA no RMS (SQL). | Fluig, JS, SQL |
+| [ERP-versioning-test-suite](https://github.com/devraphaelbezerra/ERP-versioning-test-suite-PDV-x-Web-Manager-x-NFC-e) | Checklist pós-`codfon`: PDV × Manager × NF-e. | Zanthus, QA |
+| [DESOSSA.md](https://github.com/devraphaelbezerra/DESOSSA.md) | NF de transferência entre agendas RMS (API Visual Mix). | Fluig, API, RMS |
+| [MONTAGEM_DE_MOVEIS](https://github.com/devraphaelbezerra/MONTAGEM_DE_MOVEIS) | Fluxo de montagem de móveis no Fluig. | Fluig, JS |
+| [Uso-e-Consumo](https://github.com/devraphaelbezerra/Uso-e-Consumo) | Pedido entre setores no lugar do formulário de papel. | Fluig, BPMN |
+| [Blitz-de-Validade](https://github.com/devraphaelbezerra/Blitz-de-Validade) | Validade na gôndola pelo celular + alerta pro comprador. | Fluig, API |
+| [Auditoria-Recebimento-Cargas-P.A.R](https://github.com/devraphaelbezerra/Auditoria-Recebimento-Cargas-P.A.R) | Acompanha PAR no depósito (WMS). | Fluig, SQL, RMS |
+| [ds_dobra_automatica_onSync](https://github.com/devraphaelbezerra/ds_dobra_automatica_onSync) | Contorna falha da dobra automática no RMS. | Fluig, API |
+| [Troca-s-de-Outra-s-Loja-s-](https://github.com/devraphaelbezerra/Troca-s-de-Outra-s-Loja-s-) | Troca feita em outra loja: estoque × agenda. | Fluig, RMS |
 
 ---
 
-## 📫 Entre em contato
+## 📫 Contato
 
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-blue?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/raphaelbezerra-staffdevops/)
 [![Email](https://img.shields.io/badge/-Email-c14438?style=flat-square&logo=gmail&logoColor=white)](mailto:raphael.b.couto@gmail.com)
-
----
-
-⭐ Obrigado por visitar meu perfil!
